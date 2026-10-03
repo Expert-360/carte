@@ -1,377 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lyes Lamri — Expert360</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-  <style>
-    :root {
-      --blue: #2e86c1;
-      --blue-light: #e8f4fd;
-      --blue-mid: #1a6fa8;
-      --orange: #e8590c;
-      --orange-light: #fef0e8;
-      --dark: #1c2b38;
-      --text: #1a2535;
-      --muted: #7a8fa6;
-      --border: #e4eaf1;
-      --bg: #d6e4f0;
-      --white: #ffffff;
-      --green: #25D366;
-      --linkedin: #0a66c2;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: linear-gradient(145deg, #c8dff0 0%, #d8e8f5 50%, #ccdcea 100%);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 16px;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 70% 50% at 15% 0%, rgba(46,134,193,0.2) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 85% 100%, rgba(232,89,12,0.1) 0%, transparent 55%),
-        linear-gradient(145deg, #c8dff0 0%, #d8e8f5 50%, #ccdcea 100%);
-      z-index: 0;
-    }
-
-    .card-wrapper {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 400px;
-    }
-
-    .card {
-      background: var(--white);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow:
-        0 0 0 1px rgba(46,134,193,0.15),
-        0 32px 80px rgba(28,43,56,0.28),
-        0 8px 24px rgba(46,134,193,0.18),
-        0 2px 6px rgba(0,0,0,0.08);
-      animation: cardIn 0.55s cubic-bezier(0.22,1,0.36,1) both;
-    }
-
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(28px) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* ── HEADER ── */
-    .card-header {
-      background: var(--white);
-      padding: 32px 28px 24px;
-      position: relative;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .card-header::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue), var(--orange), var(--blue));
-      background-size: 200%;
-      animation: shimmer 4s linear infinite;
-    }
-
-    @keyframes shimmer {
-      0%   { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    .name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0px;
-      margin-bottom: 5px;
-    }
-
-    .title {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-    }
-
-    .title strong {
-      color: var(--blue);
-      font-weight: 600;
-    }
-
-    /* ── CORPS ── */
-    .card-body {
-      padding: 24px 24px 20px;
-    }
-
-    .contact-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .contact-item a {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      padding: 10px 13px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #fafcfe;
-      transition: all 0.18s ease;
-    }
-
-    .contact-item a:hover {
-      background: var(--blue-light);
-      border-color: rgba(46,134,193,0.3);
-      transform: translateX(3px);
-    }
-
-    .icon-wrap {
-      width: 34px; height: 34px;
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      font-size: 15px;
-    }
-
-    .icon-phone { background: var(--blue-light); }
-    .icon-email { background: var(--orange-light); }
-    .icon-web   { background: #edf7f0; }
-    .icon-wa    { background: #e6f9ee; }
-    .icon-li    { background: #e8f0fb; }
-
-    .contact-info { flex: 1; min-width: 0; }
-
-    .contact-label {
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      font-weight: 500;
-      display: block;
-      margin-bottom: 1px;
-    }
-
-    .contact-value {
-      font-size: 13.5px;
-      color: var(--text);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* ── BOUTON AJOUTER ── */
-    .btn-add {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 13px;
-      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
-      color: white;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
-      border-radius: 14px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 14px rgba(46,134,193,0.28);
-      margin-bottom: 20px;
-      letter-spacing: 0.02em;
-    }
-
-    .btn-add:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(46,134,193,0.38);
-    }
-
-    /* ── QR CODE ── */
-    .qr-section {
-      border-top: 1px solid var(--border);
-      padding-top: 18px;
-      text-align: center;
-    }
-
-    .qr-label {
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .qr-wrap {
-      display: inline-block;
-      padding: 10px;
-      background: white;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
-
-    #qrcode canvas { display: block; border-radius: 6px; }
-
-    .qr-hint {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .btn-qr {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 10px;
-      padding: 7px 14px;
-      background: var(--bg);
-      color: var(--dark);
-      font-size: 11px;
-      font-weight: 500;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: all 0.18s;
-      text-decoration: none;
-    }
-
-    .btn-qr:hover {
-      background: var(--blue-light);
-      border-color: rgba(46,134,193,0.3);
-    }
-
-    /* ── FOOTER ── */
-    .card-footer {
-      background: var(--bg);
-      padding: 12px 24px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-
-    .card-footer p {
-      font-size: 10.5px;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyes Lamri — Expert 360</title>
+<meta name="description" content="Lyes Lamri, fondateur d'Expert 360 · Acquisition marketing & CRM · Montréal">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E2A3B">
+<meta property="og:title" content="Lyes Lamri — Expert 360">
+<meta property="og:description" content="Fondateur · Acquisition marketing & CRM">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--navy:#0E2A3B;--blue:#2D82AB;--orange:#FA7119;--yellow:#FEB412;--cyan:#19A9E0;--ground:#F6F7F8;--line:#DCE3E8;--muted:#4B5D69}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--ground);color:var(--navy);min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px}
+a{color:inherit;text-decoration:none}
+.card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
+.top{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:24px;padding:32px 24px 0;min-height:270px;display:flex;flex-direction:column;gap:24px}
+.who{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px}
+.who h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;font-stretch:125%;letter-spacing:-.02em}
+.who p{margin:0;font-size:16px;line-height:1.35;font-weight:600;color:var(--cyan);max-width:300px}
+.who span{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#B7C8D3;margin-top:4px}
+.bars{margin-top:auto;align-self:flex-end;display:flex;align-items:flex-end;gap:8px;height:120px}
+.bars i{display:block;width:28px;border-radius:14px 14px 0 0;transform-origin:bottom;animation:grow 6s cubic-bezier(.65,0,.35,1) infinite both}
+.bars i:nth-child(1){height:60px;background:var(--orange)}
+.bars i:nth-child(2){height:110px;background:var(--blue);animation-delay:.15s}
+.bars i:nth-child(3){height:80px;background:var(--orange);animation-delay:.3s}
+.bars i:nth-child(4){height:96px;background:var(--yellow);animation-delay:.45s}
+.bars i:nth-child(5){height:52px;background:var(--cyan);animation-delay:.6s}
+@keyframes grow{0%{transform:scaleY(.15)}20%{transform:scaleY(1)}75%{transform:scaleY(1)}90%{transform:scaleY(.15)}100%{transform:scaleY(.15)}}
+.save{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;background:var(--orange);color:var(--navy);font-size:17px;font-weight:700}
+.save:focus-visible,.row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.list{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:64px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row:hover{background:var(--ground)}
+.ico{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.row b{display:block;font-size:16px;font-weight:600}
+.row small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.row .go{margin-left:auto;color:#9AA6AE}
+.services{display:flex;flex-wrap:wrap;gap:8px;padding:4px 2px}
+.services span{padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px}
+.share{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.share img{width:96px;height:96px;display:block}
+.share p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.share strong{color:var(--navy)}
+footer{text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.bars i{animation:none}}
+</style>
 </head>
 <body>
+<main class="card">
 
-<div class="card-wrapper">
-  <div class="card">
+<section class="top">
+<div class="who">
+<h1>Lyes Lamri</h1>
+<p>Fondateur · Acquisition marketing &amp; CRM</p>
+<span>Expert 360 · Montréal, QC</span>
+</div>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
 
-    <!-- Header -->
-    <div class="card-header">
-      <div class="name">Lyes Lamri</div>
-      <div class="title">Fondateur &amp; Consultant | <strong>Expert360</strong></div>
-    </div>
+<a class="save" href="expert360-lyes-lamri.vcf" download>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M19 8v6M22 11h-6"></path></svg>
+Ajouter à mes contacts
+</a>
 
-    <!-- Corps -->
-    <div class="card-body">
+<nav class="list" aria-label="Me joindre">
+<a class="row" href="tel:+14389898811">
+<span class="ico" style="background:#FDE3D1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C4520D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"></path></svg></span>
+<span><b>438 989-8811</b><small>Appeler</small></span>
+<svg class="go" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"></path></svg>
+</a>
+<a class="row" href="sms:+14389898811">
+<span class="ico" style="background:#FFF0CC"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg></span>
+<span><b>Texto</b><small>Envoyer un SMS</small></span>
+<svg class="go" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"></path></svg>
+</a>
+<a class="row" href="mailto:l.lamri@expert-360.ca">
+<span class="ico" style="background:#D5E6EF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2D82AB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
+<span><b>l.lamri@expert-360.ca</b><small>Écrire un courriel</small></span>
+<svg class="go" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"></path></svg>
+</a>
+<a class="row" href="https://expert-360.ca">
+<span class="ico" style="background:#D1EEF9"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7DA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"></path></svg></span>
+<span><b>expert-360.ca</b><small>Visiter le site</small></span>
+<svg class="go" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"></path></svg>
+</a>
+<a class="row" href="https://api.whatsapp.com/send/?phone=14389898811">
+<span class="ico" style="background:#DCF5E3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B7A3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-4.6A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 01-1.8-1.8l.8-1-1-2z"></path></svg></span>
+<span><b>WhatsApp</b><small>Écrire sur WhatsApp</small></span>
+<svg class="go" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"></path></svg>
+</a>
+<a class="row" href="https://www.linkedin.com/company/expert360/">
+<span class="ico" style="background:#D3DBE0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E2A3B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"></path></svg></span>
+<span><b>LinkedIn</b><small>Suivre Expert 360</small></span>
+<svg class="go" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"></path></svg>
+</a>
+</nav>
 
-      <ul class="contact-list">
-        <li class="contact-item">
-          <a href="tel:+14389898811">
-            <div class="icon-wrap icon-phone">📞</div>
-            <div class="contact-info">
-              <span class="contact-label">Téléphone</span>
-              <span class="contact-value">+1 438 989-8811</span>
-            </div>
-          </a>
-        </li>
-        <li class="contact-item">
-          <a href="mailto:l.lamri@expert-360.ca">
-            <div class="icon-wrap icon-email">✉️</div>
-            <div class="contact-info">
-              <span class="contact-label">Email</span>
-              <span class="contact-value">l.lamri@expert-360.ca</span>
-            </div>
-          </a>
-        </li>
-        <li class="contact-item">
-          <a href="https://expert-360.ca" target="_blank">
-            <div class="icon-wrap icon-web">🌐</div>
-            <div class="contact-info">
-              <span class="contact-label">Site web</span>
-              <span class="contact-value">expert-360.ca</span>
-            </div>
-          </a>
-        </li>
-        <li class="contact-item">
-          <a href="https://api.whatsapp.com/send/?phone=14389898811&text=Bonjour%2C+je+souhaite+un+audit+gratuit+Expert+360&type=phone_number&app_absent=0" target="_blank">
-            <div class="icon-wrap icon-wa">💬</div>
-            <div class="contact-info">
-              <span class="contact-label">WhatsApp</span>
-              <span class="contact-value">Écrire sur WhatsApp</span>
-            </div>
-          </a>
-        </li>
-        <li class="contact-item">
-          <a href="https://www.linkedin.com/company/expert360/" target="_blank">
-            <div class="icon-wrap icon-li">💼</div>
-            <div class="contact-info">
-              <span class="contact-label">LinkedIn</span>
-              <span class="contact-value">Expert360</span>
-            </div>
-          </a>
-        </li>
-      </ul>
-
-      <!-- Bouton vCard -->
-      <a class="btn-add" href="expert360-lyes-lamri.vcf" download>
-        ➕ Ajouter à mes contacts
-      </a>
-
-      <!-- QR Code -->
-      <div class="qr-section">
-        <div class="qr-label">Scanner pour partager cette carte</div>
-        <div class="qr-wrap">
-          <img src="data:image/png;base64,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" alt="QR Code Expert360" style="display:block; width:156px; height:156px; border-radius:6px;">
-        </div>
-        <p class="qr-hint">Pointez l'appareil photo vers ce code</p>
-        <br>
-        <a href="data:image/png;base64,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" download="qrcode-expert360.png" class="btn-qr">⬇ Télécharger le QR code</a>
-      </div>
-
-    </div>
-
-    <!-- Footer -->
-    <div class="card-footer">
-      <p>Marketing numérique · SEO · Google Ads · Automatisation · IA</p>
-    </div>
-
-  </div>
+<div class="services" aria-label="Services">
+<span>Parcours client</span><span>Acquisition PPC</span><span>CRM &amp; data</span><span>Design UI / UX</span><span>Intégration IA</span><span>Email &amp; SMS</span>
 </div>
 
+<div class="share">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEICAIAAAAslP2oAAAFBElEQVR4nO3dwa2cNRhAUYLYUwgtUD4tUAgVDBs2SNcLS7ZsT85ZJ/Mmk7my9H/P9o/P5/ML8H+/nn4DcCNhQBAGBGFAEAYEYUAQBgRhQBAGBGFAEAYEYUAQBgRhQBAGhN9m/8Lvf/y5430s98/ff039+dG/a/Z1dr/+7tcZGb3+t34frBgQhAFBGBCEAUEYEIQBQRgQpucYI6ue989a9Rz91HP6VfOE2dff/e99/ftgxYAgDAjCgCAMCMKAIAwIwoCwbI4x8vpz8Vmz84Hd+yhmX2f35/zK98GKAUEYEIQBQRgQhAFBGBCEAWH7HOMVq/YtzD6n370fY/bnnppv3MaKAUEYEIQBQRgQhAFBGBCEAcEc4z+rzlk69Tqzc4bX77vYzYoBQRgQhAFBGBCEAUEYEIQBYfsc47bf43/9Of1t947Puu37MGLFgCAMCMKAIAwIwoAgDAjCgLBsjvGt84FV502t2v9w6v2cusfjFCsGBGFAEAYEYUAQBgRhQBAGhOk5xiu/Tz/y+nlKu+cPs17/PoxYMSAIA4IwIAgDgjAgCAOCMCD8+Hw+U39h9+/rv3K/xO65wal9Ebft6zjFigFBGBCEAUEYEIQBQRgQhAFh+7lSp567r3JqXrHKK5/Pba9jxYAgDAjCgCAMCMKAIAwIwoAwvR9j5NT8YffPvW0fwu79FbNuuzdj1edsxYAgDAjCgCAMCMKAIAwIwoCwbD/GqfOUZp/T33YPxm37T14/F2sVKwYEYUAQBgRhQBAGBGFAEAaEZ/Zj3PZ7/N+6/2TWbfdvzP7cESsGBGFAEAYEYUAQBgRhQBAGhO33fL/yvH/WbfdO7P5/GXnl3u5ZVgwIwoAgDAjCgCAMCMKAIAwI0+dKrXpuvft5/Lc+Xz/1+czOPU7NVUbsx4AFhAFBGBCEAUEYEIQBQRgQpucYu++vWPVzT92rsHtfym33fpyaP+yeX1kxIAgDgjAgCAOCMCAIA4IwIFy3H2PWK+cvzdp97tOqOcBt54mtYsWAIAwIwoAgDAjCgCAMCMKA8Mw93z+b287LemWusup1rBgQhAFBGBCEAUEYEIQBQRgQtp8rder8qFP3W6+a55zar7Lbqfs6ZlkxIAgDgjAgCAOCMCAIA4IwIBw7V+q2+zFu2x9y23lW3/o5j1gxIAgDgjAgCAOCMCAIA4IwIGzfj7Hb7vuzT93bfdv+k92vc+o+7xErBgRhQBAGBGFAEAYEYUAQBoRl92O84ra5wal9Dqf2Udx2DtiIFQOCMCAIA4IwIAgDgjAgCAPC9Bzj1HlHs06df7Xbbfdkn9pfsXufhhUDgjAgCAOCMCAIA4IwIAgDwvS5UiOvnCs1+/z7tn0Ot53L9K3zIisGBGFAEAYEYUAQBgRhQBAGhGVzjJFT5wLNvs6p9/nKPdm75wy7P7dZVgwIwoAgDAjCgCAMCMKAIAwI2+cYt9l9f8Xu5+u795Ocmiecujd9xIoBQRgQhAFBGBCEAUEYEIQB4aebY5zazzDrtve5+16L21gxIAgDgjAgCAOCMCAIA4IwIGyfY9z2PH7Wqfsudt9rMbL7vpER93zDA4QBQRgQhAFBGBCEAUEYEJbNMV75Pfvd5zKtctv859T85NTnYMWAIAwIwoAgDAjCgCAMCMKA8OPz+Zx+D3AdKwYEYUAQBgRhQBAGBGFAEAYEYUAQBgRhQBAGBGFAEAYEYUAQBoR/Aa+vLTdeGawyAAAAAElFTkSuQmCC" alt="Code QR vers cette carte" width="96" height="96">
+<p><strong>Partagez cette carte.</strong><br>Faites scanner ce code à la personne en face de vous.</p>
+</div>
 
-
+<footer>© 2026 Expert 360</footer>
+</main>
 </body>
 </html>

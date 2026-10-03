@@ -2,12 +2,13 @@ BEGIN:VCARD
 VERSION:3.0
 FN:Lyes Lamri
 N:Lamri;Lyes;;;
-ORG:Expert360
-TITLE:Fondateur & Consultant
-TEL;TYPE=CELL:+14389898811
-EMAIL;TYPE=WORK:l.lamri@expert-360.ca
+ORG:Expert 360
+TITLE:Fondateur · Acquisition marketing & CRM
+TEL;TYPE=CELL,VOICE:+14389898811
+EMAIL;TYPE=WORK,INTERNET:l.lamri@expert-360.ca
 URL:https://expert-360.ca
+ADR;TYPE=WORK:;;;Montréal;QC;;Canada
 X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/company/expert360/
 X-SOCIALPROFILE;TYPE=whatsapp:https://api.whatsapp.com/send/?phone=14389898811
-NOTE:Marketing numérique · SEO · Google Ads · Automatisation
+NOTE:Parcours client · Acquisition PPC · CRM & data · Design UI/UX · Intégration IA · Email & SMS
 END:VCARD
